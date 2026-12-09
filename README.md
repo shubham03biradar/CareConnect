@@ -1,39 +1,93 @@
-# CareConnect — Community Volunteer & Elderly Assistance Coordination System
+# CareConnect – Community Volunteer & Elderly Assistance Platform
 
-**Tagline:** *"A little help. A stronger community."*
+A little help. A stronger community.
 
-CareConnect is a modern, responsive web application connecting elderly residents who need assistance with trusted community volunteers for everyday, non-emergency tasks (grocery delivery, prescription collection, clinic appointment escort, and transportation).
+CareConnect is a web application designed to connect elderly residents with community volunteers for everyday, non-emergency assistance.
 
----
+## Project Overview
 
-## 🌟 Key Features
+This repository extends the original CareConnect project with backend and containerization components.
 
-1. **Four Dedicated Role Portals:**
-   - 👵 **Elderly Person:** High-contrast buttons, large readable typography, 1-click errand requests, milestone progress tracking, and volunteer contact.
-   - 👨‍👩‍👧 **Family Member:** Request assistance on behalf of elderly relatives, manage relative's profile separately, and track status.
-   - 🤝 **Community Volunteer:** Browse nearby open requests with senior privacy protection (general locality shown before claiming), accept tasks, start assistance, and mark tasks completed.
-   - 🛡️ **Administrator:** Recharts analytics (category distribution, request statuses, activity over time), volunteer assignment modal, user management, feedback & cancellation audit logs.
+### My Implementation – Backend & DevOps
 
-2. **Accessibility-First Design:**
-   - Toggleable **Normal / Large Font Mode** (`Aa`) specifically designed for senior visual accessibility.
-   - High color contrast compliant with WCAG guidelines.
-   - Visible focus indicators and accessible form controls.
+The following components have been added:
 
-3. **1-Click Demo Mode Bar:**
-   - Sticky top bar with instant 1-click role switcher between all 4 personas without entering credentials:
-     - **Eleanor Vance** (Elderly Person)
-     - **David Vance** (Family Member)
-     - **Sarah Jenkins** (Volunteer)
-     - **Arthur Pendelton** (Administrator)
-   - "Reset Demo Data" button to restore pre-seeded records at any time during project evaluations.
+- **FastAPI:** Backend REST API.
+- **MySQL:** Relational database integration.
+- **SQLAlchemy:** Database connectivity and model management.
+- **Docker:** Containerization of frontend and backend.
+- **Docker Compose:** Multi-service application configuration.
+- **Environment Configuration:** Database credentials and JWT secret managed through environment variables.
 
-4. **Interactive Milestone Tracking & Feedback:**
-   - 5-step live milestone stepper: *Request Submitted* → *Request Reviewed* → *Volunteer Assigned* → *In Progress* → *Completed*.
-   - 5-star rating system with quality tags and duplicate submission prevention.
+### Application Architecture
 
----
+- Frontend: React, TypeScript and Vite.
+- Backend: Python and FastAPI.
+- Database: MySQL 8.0.
+- Containerization: Docker.
+- Orchestration: Docker Compose.
 
-## 🚀 Quick Start Guide
+### Project Structure
+
+```text
+CareConnect/
+├── Backend/
+│   ├── app/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   ├── database.py
+│   │   └── main.py
+│   ├── Dockerfile
+│   └── requirements.txt
+├── Database/
+│   ├── schema.sql
+│   └── seed.sql
+├── Frontend/
+│   └── Dockerfile
+├── docker-compose.yml
+└── README.md
+```
+
+### Docker Build
+
+Build the application images:
+
+```bash
+docker compose build
+```
+
+The frontend and backend Docker images have been successfully built and the Docker Compose configuration validated.
+
+**Note:** A fresh end-to-end deployment of the cloned repository is not yet verified.
+
+### Environment Variables
+
+Create a local `.env` file containing the required configuration:
+
+```env
+DB_NAME=careconnect_db
+DB_USER=your_database_user
+DB_PASSWORD=your_database_password
+JWT_SECRET=your_secret_key
+```
+
+Never commit `.env` or publish actual credentials.
+
+### Backend Health Endpoints
+
+| Endpoint | Purpose |
+|---|---|
+| `/` | API status |
+| `/health` | Backend health check |
+| `/db-health` | Database connectivity check |
+
+## Original Project Attribution
+
+This repository is a fork of the original CareConnect project by [saahil4643](https://github.com/saahil4643/CareConnect).
+
+The original frontend application and project concept are retained, with additional backend, database and Docker-related implementation work in this repository.
 
 ### Prerequisites
 - Node.js (v18+)
