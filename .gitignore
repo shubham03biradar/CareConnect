@@ -2,8 +2,23 @@ node_modules/
 Frontend/node_modules/
 dist/
 Frontend/dist/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Python
+venv/
+.venv/
+**/__pycache__/
+*.py[cod]
+
+# IDE
 .vscode/*
 !.vscode/settings.json
-.DS_Store
+
+# Logs and system files
 *.log
 npm-debug.log*
+.DS_Store
